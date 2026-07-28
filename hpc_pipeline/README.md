@@ -1,8 +1,6 @@
 # HPC pipeline (SLURM scripts)
 
-Run on the CRUK CI cluster (`fmlab` group). Run roughly in the order below. All scripts
-use `#SBATCH --mail-user=YOUR.EMAIL@cruk.cam.ac.uk` as a placeholder — replace with your
-own address before submitting (`sbatch <script>`).
+Run on the CRUK CI cluster. Run roughly in the order below.
 
 ## 01_cellranger_arc_counts/
 

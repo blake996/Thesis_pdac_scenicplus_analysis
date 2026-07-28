@@ -9,11 +9,6 @@ Three folders:
 - `legacy/` — earlier drafts, superseded methodology, or duplicates. Kept for provenance
   (some are referenced by working notebooks as "the earlier version"), not for reuse.
 
-All descriptions below were inferred by reading each notebook's markdown/code cells and
-cross-checking against `MAINDRAFT_SCENIC_Chapter.md` (figure captions, methods text,
-file paths). Where I wasn't fully certain, it's flagged — please sanity-check those before
-relying on the classification.
-
 ## working/
 
 | File | Was called | What it does |
@@ -54,7 +49,3 @@ relying on the classification.
 | `LEGACY_alternate_sensitivity_analysis_draft.ipynb` | `candidateresistancescore_sensitivity_analysis.ipynb` | Earlier/alternate version of the sensitivity analysis (gene-level only, different framing: "rank stability of consensus-leading candidates"). Does not match the plot titles of the figures actually embedded in the thesis chapter — `13_candidate_and_TF_sensitivity_analysis_FINAL.ipynb` does. |
 | `LEGACY_figure_plotting_draft_predecessor.ipynb` | `Untitled3.ipynb` | Near-duplicate precursor to `14_thesis_figures_main_panels.ipynb` — same figure titles, earlier/rougher implementation. |
 | `LEGACY_figure5_marker_gene_diagnostic.ipynb` | `Untitled4.ipynb` | Standalone diagnostic auditing whether marker genes named in the chapter text actually exist in `adata.var_names`/`.raw.var_names`, used to fix the Figure 5 marker dot plot. Kept for provenance of that fix rather than as a source of any current figure. |
-
-**Not carried over at all:**
-- `Untitled.ipynb` — completely empty (0 cells).
-- `ASPC1_SUIT2_final_corrected_downstream_reanalysis (1).ipynb` — exact duplicate of the file kept as `LEGACY_duplicate_corrected_downstream_reanalysis_draft.ipynb`.
