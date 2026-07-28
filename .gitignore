@@ -1,0 +1,10 @@
+# OS / editor cruft
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# Large data outputs that shouldn't live in git (uncomment/adjust as needed)
+# *.h5ad
+# *.h5mu
+# *.loom
