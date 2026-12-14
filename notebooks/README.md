@@ -49,3 +49,49 @@ Three folders:
 | `LEGACY_alternate_sensitivity_analysis_draft.ipynb` | `candidateresistancescore_sensitivity_analysis.ipynb` | Earlier/alternate version of the sensitivity analysis (gene-level only, different framing: "rank stability of consensus-leading candidates"). Does not match the plot titles of the figures actually embedded in the thesis chapter — `13_candidate_and_TF_sensitivity_analysis_FINAL.ipynb` does. |
 | `LEGACY_figure_plotting_draft_predecessor.ipynb` | `Untitled3.ipynb` | Near-duplicate precursor to `14_thesis_figures_main_panels.ipynb` — same figure titles, earlier/rougher implementation. |
 | `LEGACY_figure5_marker_gene_diagnostic.ipynb` | `Untitled4.ipynb` | Standalone diagnostic auditing whether marker genes named in the chapter text actually exist in `adata.var_names`/`.raw.var_names`, used to fix the Figure 5 marker dot plot. Kept for provenance of that fix rather than as a source of any current figure. |
+
+## Status note (December 2026)
+
+`working/` was assembled in July 2026. The Chapter 3 analysis was then corrected (HVG feature set, August 2026), which replaced the original matched population with the corrected 363-cell population. Final Chapter 3 tiers, tables and figures come from `chapter3_final/`; `working/` 11–15 are kept as the pre-correction record.
+
+## chapter3_final/
+
+| File | What it does |
+|---|---|
+| `019_corrected_HVG_reanalysis_and_candidate_rescoring.ipynb` | Corrected-HVG rerun: fixed-membership rescore, then reclustering/Harmony, identifying the corrected 363-cell population and its 40-run stability audit. |
+| `020_corrected_HVG_final_candidate_integration_and_figures.ipynb` | Final candidate integration on the corrected population: 28-specification gene sweep, tier evidence matrix, global–aligned rank summary. Source of the final Chapter 3 tiers. |
+| `021_ASPC1_CDKN2A_CDKN2B_locus_check.ipynb` | CDKN2A/CDKN2B/MTAP locus check from CCLE expression and the study's own RNA and ATAC data. |
+| `022_technical_replicate_holdout.ipynb` | Applies the fixed library-1 model to the library-2 (`_2`) technical replicates. |
+| `ccle_candidate_direction_check.py`, `ccle_candidate_direction_check_run.ipynb` | Precommitted check that DepMap/CCLE AsPC-1 and SUIT-2 reproduce the candidate directions (script and executed run). |
+| `GDSC_external_support.ipynb` | Candidate expression vs gemcitabine response in GDSC1/GDSC2 (release 8.4) and CTRPv2. |
+| `oflanagan_signatures_cell_lines.ipynb` | Dissociation-stress sensitivity check (O'Flanagan signature) on the full-gene object. |
+| `TF_expression_concordance_fullgene_fix.ipynb` | TF expression vs eRegulon activity rebuilt on the full 38,606-gene object; superseded for the thesis by `Section9_rebuild_corrected363.ipynb`. |
+| `Section9_rebuild_corrected363.ipynb` | TF expression/activity concordance on the corrected 363-cell population. |
+| `Figure3_7_TF_concordance_corrected363.ipynb`, `Figure3_7_TF_concordance_printsize.ipynb` | Figure 3.7, with a 48/50 consistency gate; the print-size version is the one in the thesis. |
+| `023_chapter3_final_figures.ipynb`, `023b_chapter3_figures_printsize.ipynb` | Figures 3.3, 3.4, 3.8, 3.9A and 3.9B from saved outputs, with gates on tiers, frequencies and population counts; 023b is the print-size version used in the thesis. |
+| `Figure3_2_landscape_run.ipynb` | Executed run of `figures/Figure3_2_landscape.py` (Figure 3.2). |
+
+## organoid/
+
+| File | What it does |
+|---|---|
+| `combining_primary_metastasis.ipynb` | Combines C25 and 06A: union of the two libraries' Cell Ranger ARC peaks (106,359 regions; 104,941 after blacklist removal), RNA and ATAC processing, Figure 4.1 embeddings. |
+| `LDA_Allocation_organoid_combined.ipynb` | pycisTopic topic-model sweeps; the retained model comes from the [2, 4, 10, 16, 32, 48] sweep. |
+| `saving_LDA_allocation_object.ipynb` | Evaluates the models on four metrics and retains the 32-topic model. |
+| `Topic_binarisation_DAR_and_motif_enrichment.ipynb` | Otsu and top-3,000 topic binarisation, per-organoid DARs, region sets for SCENIC+. |
+| `01_scenicplus_regulon_activity_primary_vs_metastasis.ipynb` | eRegulon activity, primary (C25) vs metastasis (06A). |
+| `02_scenicplus_metastasis_region_annotation.ipynb` | Annotation of metastasis-associated regions. |
+| `03_organoid_sensitivity_analysis.ipynb` | Confound and sensitivity analyses. |
+| `04_rebuilding_downstream_candidate_tables_robust_set.ipynb` | Rebuilds the downstream candidate tables on the depth-robust set. |
+| `organoid_tables_and_figure_inputs.ipynb` | Produces Table 4.2 and the Figure 4.3/4.4 input tables; `make_organoid_tables.py` is the later scripted version. |
+| `make_organoid_tables.py` | Writes the thesis tables and tidy TSVs from the sensitivity and depth-robust outputs. |
+| `Figures_4_3and_4_4_and_4_5_and_4_6.ipynb` | Figures 4.3–4.6. |
+| `figures_4_4_and_4_6_printsize_run.ipynb` | Print-size Figures 4.4 and 4.6 (the versions in the thesis). |
+| `figure_plotting_organoids_thesis.ipynb` | Remaining Chapter 4 figure panels. |
+| `supplementary_unintegrated_umap_run.ipynb` | Supplementary organoid UMAP. |
+
+## legacy/ (additions)
+
+| File | Why it's here |
+|---|---|
+| `017_figure_plotting_volcano_and_re_creation_of_old_order.ipynb`, `018_final_candidate_figures.ipynb` | Chapter 3 figure notebooks from before the HVG correction; superseded by `chapter3_final/020` and `023`/`023b`. |

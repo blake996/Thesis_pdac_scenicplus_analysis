@@ -54,3 +54,15 @@ See `hpc_pipeline/README.md` and `notebooks/README.md` for per-file detail.
 
 
 
+
+## Additions (December 2026)
+
+The repository now covers all three results chapters of the thesis:
+
+- `notebooks/chapter3_final/`: the final Chapter 3 analysis after the HVG correction (corrected 363-cell population), external checks (CCLE, GDSC/CTRPv2, CDKN2B locus), the library-2 hold-out, the dissociation-stress check, and the final figure notebooks. Where these overlap with `notebooks/working/` 11–15, these are the versions behind the thesis.
+- `notebooks/organoid/`: the Chapter 4 organoid (C25 vs 06A) pipeline, from sample combination to the final tables and figures.
+- `chapter5/`: the Chapter 5 primary-tumour analysis (GSE124229/GSE124230), recovered pipeline, tool log and result tables.
+- `figures/`: standalone figure sources (Figure 3.1 TikZ, Figure 3.2 script).
+- `appendix_c/`: the gemcitabine dose–response refit (Appendix C).
+
+Notebooks are committed with their outputs, which record the counts and checks quoted in the thesis.

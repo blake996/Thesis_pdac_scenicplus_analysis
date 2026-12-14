@@ -1,0 +1,63 @@
+% Figure 3.1 -- AsPC-1/SUIT-2 workflow. Compile with pdflatex; include the PDF with
+% \includegraphics[width=\textwidth]{Figure3_1_workflow.pdf}
+\documentclass[11pt,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\renewcommand{\familydefault}{\sfdefault}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  box/.style={draw=black!70, rounded corners=3pt, line width=0.6pt, align=center,
+              inner sep=5pt, fill=black!3},
+  wide/.style={box, text width=12.6cm},
+  half/.style={box, text width=5.9cm, minimum height=2.05cm},
+  outbox/.style={box, text width=12.6cm, line width=1.2pt, fill=black!8},
+  arr/.style={-{Stealth[length=2.4mm]}, line width=0.7pt, black!70},
+  node distance=5mm and 6mm,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}
+]
+\newcommand{\T}[1]{{\bfseries\large #1}\\[1pt]}
+\newcommand{\D}[1]{{\small #1}}
+
+\node[wide] (data) {\T{AsPC-1 and SUIT-2 single-cell multiome}
+  \D{Untreated cells; library 1 of each line, 4,218 and 3,467 cells (Section 2)}};
+
+\node[half, below=7mm of data.south west, anchor=north west] (rna)
+  {\T{Gene expression}
+   \D{Normalisation, highly variable genes,\\ PCA, Harmony and Leiden clustering\\ (Sections 3--5)}};
+\node[half, below=7mm of data.south east, anchor=north east] (atac)
+  {\T{Chromatin accessibility}
+   \D{Peaks, topic modelling and\\ candidate region sets\\ (Chapter 2, Section 2.6)}};
+
+\node[wide, below=7mm of $(rna.south)!0.5!(atac.south)$] (scenic)
+  {\T{SCENIC+ eRegulon inference}
+   \D{TF $\rightarrow$ region $\rightarrow$ gene links from expression, accessibility and motif enrichment}};
+
+\node[wide, below=of scenic] (diff)
+  {\T{Differential eRegulon activity}
+   \D{Exact eRegulon variants, in the global comparison and the Harmony-aligned population (Sections 5, 7--10)}};
+
+\node[wide, below=of diff] (score)
+  {\T{Candidate scoring and evidence tiers}
+   \D{CandidateAssociationScore, robustness across 28 analytical specifications (Sections 11--12)}};
+
+\node[outbox, below=of score] (outp)
+  {\T{AsPC-1-associated candidate regulators and genes}
+   \D{Regulatory hypotheses for functional testing}};
+
+\node[wide, below=of outp] (checks)
+  {\T{Tests of the candidates}
+   \D{Dissociation stress (Section 12.1), pharmacogenomic screens (Section 12.2),\\ second library and CCLE stocks (Section 12.3)}};
+
+\draw[arr] (data.south -| rna.north) -- (rna.north);
+\draw[arr] (data.south -| atac.north) -- (atac.north);
+\draw[arr] (rna.south) -- (rna.south |- scenic.north);
+\draw[arr] (atac.south) -- (atac.south |- scenic.north);
+\draw[arr] (scenic) -- (diff);
+\draw[arr] (diff) -- (score);
+\draw[arr] (score) -- (outp);
+\draw[arr] (outp) -- (checks);
+\end{tikzpicture}
+\end{document}
