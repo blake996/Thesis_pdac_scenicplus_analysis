@@ -1,0 +1,36 @@
+patient,tumor differentiation,margin status,tumor stage,adjuvant therapy,radiotherapy,recurrence status
+PT12,moderately to poorly diff,Free,T3 N1,Yes,No,No
+PT13,poorly diff,Free,T3 N1,Yes,No,Yes
+PT14,poorly diff,Free,T3 N1,Yes,No,Yes
+PT16,moderately to poorly diff,Free,T3 N1,Yes,No,No
+PT17,poorly diff,Free,T3 N1,Yes,No,Yes
+PT18,unknown,Positive,T3 N0,No,No,Yes
+PT20,moderately to poorly diff,Free,T3 N1,Yes,No,unknown
+PT21,poorly diff,Positive,T3 N0,Yes,Yes,Yes
+PT23,poorly diff,Free,T3 N1,No,No,Yes
+PT24,moderately diff,Free,T3 N1,No,No,unknown
+PT26,poorly diff,Free,T3 N1,Yes,No,No
+PT32,moderately diff,Positive,T3 N1,No,No,unknown
+PT34,moderately to poorly diff,Positive,T3 N1,No,No,Yes
+PT35,moderately diff,Free,T2 N1,Yes,No,No
+PT36,moderately diff,Free,T3 N1,Yes,No,No
+PT39,moderately diff,Free,T3 N1,Yes,No,unknown
+PT41,moderately diff,Positive,T3 N1,Yes,Yes,No
+PT4,moderately to poorly diff,Positive,T3 N1,Yes,No,Yes
+PT42,moderately diff,Free,T3 N0,Yes,Yes,No
+PT43,moderately diff,Free,T3 N1,Yes,No,No
+PT45,moderately diff,Positive,T3 N1,Yes,No,No
+PT46,moderately diff,Positive,T3 N1,Yes,No,unknown
+PT49,moderately diff,Free,T3 N1,unknown,unknown,unknown
+PT5,moderately diff,Free,T3 N1,Yes,No,Yes
+PT51,moderately diff,Positive,T3 N1,Yes,No,unknown
+PT52,poorly diff,Free,T3 N1,Yes,Yes,unknown
+PT53,moderately diff,Free,T3 N1,Yes,No,unknown
+PT55,moderately diff,Free,T3 N1,No,No,Yes
+PT56,moderately diff,Free,T3 N1,Yes,No,unknown
+PT57,moderately diff,Positive,T3 N1,unknown,unknown,unknown
+PT59,moderately diff,Positive,T3 N0,Yes,No,unknown
+PT60,unknown,Free,T3 N0,Yes,No,unknown
+PT61,moderately diff,Free,T3 N1,Yes,No,unknown
+PT64,poorly diff,Positive,T3 N1,Yes,No,unknown
+PT9,moderately diff,Positive,T3 N0,Yes,No,No

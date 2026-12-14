@@ -1,0 +1,5 @@
+layer,prediction,n,observed_rate,background_rate,p_vs_background
+TF-gene,positive/activating,106280,0.9546480993601807,0.721002350822788,0.0
+TF-gene,negative/repressive,228,0.10964912280701754,0.27899764917721204,4.2391679871866666e-10
+region-gene,positive,24309,0.7126167263153564,0.47975,0.0
+region-gene,negative,82199,0.23136534507719073,0.52025,0.0
