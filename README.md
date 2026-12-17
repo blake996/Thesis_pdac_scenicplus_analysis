@@ -1,68 +1,100 @@
-# PDAC AsPC-1/SUIT-2 SCENIC+ Analysis — Code Repository
+# Single-cell multiomic characterisation of regulatory states in pancreatic ductal adenocarcinoma
 
-Code supporting the SCENIC+ regulatory-network analysis of AsPC-1 and SUIT-2 PDAC cell
-lines (and the matched organoid comparison), as presented in the thesis SCENIC+ chapter.
+Analysis code for the PhD thesis of Ryan Blake (CRUK Cambridge Institute, University of Cambridge, 2027).
 
-This repo has two parts:
+The thesis applies single-cell multiome profiling (paired RNA and ATAC) and enhancer-driven
+gene regulatory network inference with SCENIC+ in three settings: two PDAC cell lines that
+differ in baseline gemcitabine sensitivity, a donor-matched pair of primary- and
+metastasis-derived organoids, and malignant cells sorted from primary tumours.
 
-- `hpc_pipeline/` — SLURM scripts that ran on the CRUK CI cluster: raw 10x multiome
-  processing (Cell Ranger ARC), cisTarget motif database construction, and the SCENIC+
-  Snakemake pipeline itself.
-- `notebooks/` — Jupyter notebooks that took SCENIC+ output and turned it into the
-  downstream analysis, candidate gene ranking, sensitivity analysis and thesis figures.
+## What is here, by chapter
 
-## Pipeline at a glance
+| Thesis chapter | Directory | Contents |
+|---|---|---|
+| Chapter 3 — cell lines (AsPC-1, SUIT-2) | `notebooks/working/`, `notebooks/chapter3_final/` | `working/` holds the original pipeline, numbered in analysis order. `chapter3_final/` holds the analyses behind the final chapter, after the feature-selection correction |
+| Chapter 4 — organoids (C25, 06A) | `notebooks/organoid/` | Peak union and matrix construction, topic modelling, region sets and DARs, eRegulon analysis, sensitivity analyses, chapter tables and figures |
+| Chapter 5 — primary tumours | `chapter5/` | Recovered analysis pipeline, full tool log, audit notes and result tables for the matched-null preservation test |
+| Appendix C — gemcitabine assay | `appendix_c/` | Dose–response refit in R |
+| Figures | `figures/` | Standalone figure sources not tied to one notebook |
+| All chapters — upstream processing | `hpc_pipeline/` | SLURM scripts for Cell Ranger ARC, cisTarget database construction and the SCENIC+ Snakemake runs |
+| Superseded work | `notebooks/legacy/` | Earlier drafts and superseded methodology, kept for provenance |
 
-1. **Cell Ranger ARC count** (per sample; `hpc_pipeline/01_cellranger_arc_counts/`) —
-   generates per-cell RNA + ATAC matrices from raw 10x multiome reads.
-2. **Combine samples** (`notebooks/working/01_combine_aspc1_suit2_samples.ipynb`) — merges
-   AsPC-1 and SUIT-2 into one joint object (union peak set, matched barcodes) so they can
-   be run through SCENIC+ together and compared directly.
-3. **Topic modelling / chromatin QC** (`notebooks/working/02...`, `03...`) — pycisTopic LDA
-   topic allocation and topic binarisation / differential accessibility QC on the combined
-   ATAC object.
-4. **cisTarget database build** (`hpc_pipeline/02_cistarget_database/`) — builds the motif
-   ranking database for the combined and per-sample regions, required by SCENIC+.
-5. **SCENIC+ run** (`hpc_pipeline/03_scenicplus_runs/`) — the Snakemake SCENIC+ pipeline
-   itself, run for the combined AsPC-1/SUIT-2 object and separately for the combined
-   organoid object.
-6. **Cluster balancing, adata assembly, provenance audit**
-   (`notebooks/working/04...`, `05...`, `06...`) — rebalances shared clusters so each
-   contains both cell lines, builds the adata object used for candidate ranking, and
-   independently audits/reproduces the shared-cluster populations for stability
-   (this is the notebook behind the "matched-state core" and stability-audit language in
-   the chapter).
-7. **SCENIC+ downstream / regulon analysis** (`notebooks/working/07...`) — eRegulon
-   dimensionality reduction, specificity scores, enrichment plotting on the SCENIC+ mudata
-   output.
-8. **Candidate resistance scoring** (`notebooks/working/08...` through `12...`) — the
-   iterative build-up of the `CandidateResistanceScore`: an initial validated
-   re-analysis (08), the curated eRegulon-variant methodology and its first sensitivity
-   pass (09), a global whole-cell-line version of the score (10), the corrected/final
-   downstream reanalysis on the frozen matched-state core (11), and the final candidate
-   table integrating the organoid cross-model comparison (12, → thesis Figures 12–13).
-9. **Sensitivity / robustness analysis** (`notebooks/working/13...`) — the 28-specification
-   gene-level sweep and 42-specification TF-programme sweep reported in the thesis
-   sensitivity sections; this notebook generates the two rank-stability figures actually
-   embedded in the chapter (`SCENIC_Chapter_media/image13.png`, `image14.png`).
-10. **Final thesis figures** (`notebooks/working/14...`, `15...`, `16...`) — generates the
-    main figure panels (composition, marker dot plot, TF-expression concordance,
-    region-support bars, cross-model summary), the Figure 7 volcano plot, and pulls the
-    specific numbers quoted in the chapter text.
+`notebooks/README.md` describes every notebook individually, including which figure or table each
+one produces and which were superseded.
 
-See `hpc_pipeline/README.md` and `notebooks/README.md` for per-file detail.
+## Important: these are run records, not a turnkey pipeline
 
+Notebooks are committed **with their outputs**, because those outputs are the provenance for the
+numbers reported in the thesis — cell counts, region counts, gate results and parameter values can
+be read directly from them without re-running anything.
 
+They will not execute as they stand. Paths are absolute and point at the CRUK CI cluster, and the
+raw data are not in this repository (see Data availability). Treat the code as the record of what
+was done and the basis for reimplementation, not as a package to install and run.
 
+## Environment
 
-## Additions (December 2026)
+The analyses ran in a single conda environment on the CRUK Cambridge Institute HPC.
 
-The repository now covers all three results chapters of the thesis:
+| Software | Version |
+|---|---|
+| Cell Ranger ARC | 2.0.2 (reference `refdata-cellranger-arc-GRCh38-2024-A`) |
+| SCENIC+ | 1.0a2 |
+| pycisTopic | 2.0a0 |
+| pycistarget | 1.1 |
+| Snakemake | 8.5.5 |
+| Python | 3.11.13 |
+| Scanpy | 1.11.5 |
+| anndata | 0.11.4 |
+| mudata | 0.3.3 |
+| harmonypy | 0.0.9 |
+| leidenalg | 0.10.2 |
+| SciPy / statsmodels | 1.12.0 / 0.14.5 |
+| R (Appendix C) | 4.6.1, with `minpack.lm` |
 
-- `notebooks/chapter3_final/`: the final Chapter 3 analysis after the HVG correction (corrected 363-cell population), external checks (CCLE, GDSC/CTRPv2, CDKN2B locus), the library-2 hold-out, the dissociation-stress check, and the final figure notebooks. Where these overlap with `notebooks/working/` 11–15, these are the versions behind the thesis.
-- `notebooks/organoid/`: the Chapter 4 organoid (C25 vs 06A) pipeline, from sample combination to the final tables and figures.
-- `chapter5/`: the Chapter 5 primary-tumour analysis (GSE124229/GSE124230), recovered pipeline, tool log and result tables.
-- `figures/`: standalone figure sources (Figure 3.1 TikZ, Figure 3.2 script).
-- `appendix_c/`: the gemcitabine dose–response refit (Appendix C).
+SCENIC+ and pycisTopic are pre-release versions, and defaults changed between SCENIC+ releases,
+so the parameters reported in the thesis belong to these releases specifically.
 
-Notebooks are committed with their outputs, which record the counts and checks quoted in the thesis.
+The Chapter 3 SCENIC+ run (27 November 2025) predates a February 2026 environment update and used
+Scanpy 1.9.8, anndata 0.10.8 and mudata 0.2.4. Package versions before November 2025 were not
+recorded.
+
+The cisTarget motif databases were built *de novo* on each dataset's own peak set using
+[create_cisTarget_databases](https://github.com/aertslab/create_cisTarget_databases) (commit
+`304d5dc`), with 1 kb of flanking background sequence.
+
+## Data availability
+
+Raw sequencing data and processed matrices for the six multiome libraries are not in this
+repository. They will be deposited in a public repository on publication, with the organoid data
+under controlled access if required by the terms of the HCMI models. Until then they are available
+from the author on request.
+
+Public datasets used: DepMap Public 26Q1, GDSC1 and GDSC2 (release 8.4), CTRPv2, and GEO accessions
+GSE124229 and GSE124230.
+
+## Pipeline order
+
+1. `hpc_pipeline/01_cellranger_arc_counts/` — Cell Ranger ARC count, per library
+2. Sample combination and peak-set construction — `notebooks/working/01...` (cell lines),
+   `notebooks/organoid/combining_primary_metastasis.ipynb` (organoids)
+3. Topic modelling and binarisation — `notebooks/working/02...`, `03...`;
+   `notebooks/organoid/LDA_Allocation_organoid_combined.ipynb`,
+   `saving_LDA_allocation_object.ipynb`, `Topic_binarisation_DAR_and_motif_enrichment.ipynb`
+4. `hpc_pipeline/02_cistarget_database/` — motif database construction
+5. `hpc_pipeline/03_scenicplus_runs/` — SCENIC+ Snakemake workflow
+6. Downstream analysis, candidate scoring, sensitivity analyses and figures — see the per-chapter
+   directories above
+
+## Citing this repository
+
+Blake R. *Single-cell multiomic characterisation of regulatory states in pancreatic ductal
+adenocarcinoma.* PhD thesis, University of Cambridge, 2027.
+
+<!-- Add the Zenodo DOI badge here once a release is minted. -->
+
+## Licence
+
+<!-- TODO: choose one. Without a licence file, default copyright applies and others cannot
+     legally reuse the code. MIT is the usual choice for analysis code; CC BY 4.0 suits
+     documentation and figures. -->
